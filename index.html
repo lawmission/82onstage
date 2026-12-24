@@ -561,7 +561,7 @@ const tiles=[],small=[];
 [...'ON_STAGE'].forEach((c,ci)=>{const t=mk(' ','L');document.getElementById('r2').appendChild(t);tiles.push({t,c,ri:1,ci})});
 [['from','KOREA',0],['to','SFO',7]].forEach(([id,w,o])=>[...w].forEach((c,ci)=>{const t=mk(' ');document.getElementById(id).appendChild(t);small.push({t,c,ci:o+ci})}));
 /* ---- timetable (from the Figma X-banner) ---- */
-const TT=[['13:30','14:00','참가 등록, 사전 네트워킹',''],['14:00','14:10','개회사','정세주 UKF 회장'],['14:10','14:20','82 Startup Week 2027 소개','이기하 UKF 의장'],['14:20','14:30','2027년 연간 계획 소개','김성훈 UKF Korea 대표'],['14:30','15:30','IR 피칭 Part 1','IR'],['15:30','15:40','쉬는 시간',''],['15:40','16:40','IR 피칭 Part 2','IR'],['16:40','16:55','휴식 및 심사결과 정리',''],['16:55','17:00','최종 5팀 발표','']];
+const TT=[['13:30','14:00','참가 등록, 사전 네트워킹',''],['14:00','14:10','개회사','정세주 UKF 회장'],['14:10','14:20','82 Startup Week 2027 소개','이기하 UKF 공동의장'],['14:20','14:30','2027년 연간 계획 소개','김성훈 UKF Korea 대표'],['14:30','15:30','IR 피칭 Part 1','IR'],['15:30','15:40','쉬는 시간',''],['15:40','16:40','IR 피칭 Part 2','IR'],['16:40','16:55','휴식 및 심사결과 정리',''],['16:55','17:00','최종 5팀 발표','']];
 const ttEl=document.getElementById('tt'),ttTiles=[];
 TT.forEach(([a,b,p,n])=>{const ir=n==='IR';const r=document.createElement('div');r.className='r'+(ir?' hi':'');
  const tm=document.createElement('div');tm.className='tm';

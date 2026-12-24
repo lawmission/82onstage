@@ -181,7 +181,7 @@ h2{font-family:'Pretendard';font-weight:700;font-size:44px;line-height:1.3;color
 .mbox dt{font-family:'Pretendard';font-weight:500;font-size:14px;letter-spacing:.08em;color:var(--y)}
 .mbox .btn .ar{font-family:'Inter';font-weight:500;font-size:15px}
 /* apply */
-.apply-sec{position:relative;height:439px;overflow:hidden;background:var(--y);color:#141414}
+.apply-sec{position:relative;min-height:439px;padding-bottom:111px;overflow:hidden;background:var(--y);color:#141414}
 .apply-sec .pt{position:absolute;left:calc(50% - 1345px);top:-309px;width:2540px;height:1294px;background:url(assets/img-f63ee3.webp) 0 0/2540px 1294px no-repeat;opacity:.3;pointer-events:none}
 .apply-sec .wrap{position:relative;padding-top:120px;display:flex;justify-content:space-between;align-items:flex-end;gap:60px}
 .apply-sec .txt{display:flex;flex-direction:column;gap:22px}
@@ -299,6 +299,23 @@ footer .row1{display:flex;justify-content:space-between;align-items:flex-start}
  .logo-card{width:100%;height:280px}
  .host .col{height:auto;gap:32px;align-items:flex-start}
  .info .ii .v{white-space:nowrap}
+ /* tablet 768-1023 */
+ .info{flex-wrap:wrap;gap:24px 32px}
+ .info .flex{display:none}
+ .info .cta{flex-basis:100%}
+ .board2 .hd,.board2 .r{grid-template-columns:330px 1fr;gap:12px 28px}
+ .board2 .hd span:nth-child(3){display:none}
+ .board2 .nt{grid-column:2;text-align:left;font-size:12px}
+ .board2 .nt:empty{display:none}
+ .board2 .cos{grid-column:2}
+ .judges .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
+ .judges .jnav{display:flex}
+ .jcard{flex:0 0 240px}
+ .jphoto{aspect-ratio:auto;height:232px}
+ .apply-sec{min-height:0;padding-bottom:80px}
+ .apply-sec .wrap{padding-top:96px;flex-direction:column;align-items:flex-start;gap:40px}
+ .chips{flex-wrap:wrap;gap:12px}
+ .chip{white-space:nowrap}
 }
 @media (max-width:767px){
  .wrap,.route,.info{width:calc(100% - 40px)}
@@ -376,7 +393,7 @@ footer .row1{display:flex;justify-content:space-between;align-items:flex-start}
  .board2 .hd{display:none}
  .board2 .r{grid-template-columns:1fr;gap:12px;padding:20px 0}
  .board2 .r.hi{row-gap:12px}
- .board2 .nt{text-align:left;font-size:12px}
+ .board2 .nt{text-align:left;font-size:12px;grid-column:auto}
  .board2 .pg{font-size:18px;line-height:22px}
  .board2 .cos{grid-column:auto;gap:6px}
  .board2 .pg{line-height:21px}
@@ -398,7 +415,7 @@ footer .row1{display:flex;justify-content:space-between;align-items:flex-start}
  .mbox .nm{font-size:24px;line-height:30px}
  .mbox dl{grid-template-columns:90px 1fr;font-size:14px}
  /* apply */
- .apply-sec{height:auto;padding-bottom:72px}
+ .apply-sec{height:auto;min-height:0;padding-bottom:72px}
  .apply-sec .wrap{padding-top:72px;flex-direction:column;align-items:flex-start;gap:32px}
  .apply-sec .hd h2{font-size:38px}
  .apply-sec .hd p{font-size:18px}
@@ -610,7 +627,7 @@ const PERSON='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="
 const jT=document.getElementById('jTrack'),jV=document.getElementById('jView'),VIS=4;let JW=279.5+24;
 const jMeasure=()=>{const c=jT.querySelector('.jcard');if(c)JW=c.getBoundingClientRect().width+parseFloat(getComputedStyle(jT).columnGap||24)};
 const jCard=(d,k)=>`<div class="jcard"${k>=JD.length?' aria-hidden="true"':''}><div class="jphoto">${d.p?`<img src="${d.p}" alt="${esc(d.n)}" style="width:100%;height:100%;object-fit:cover">`:PERSON}</div><div class="jtx"><div class="jnr"><div class="jn">${esc(d.n)}</div><a class="jli" href="${d.li||'#'}"${d.li?' target="_blank" rel="noopener"':' data-nolink'} aria-label="${esc(d.n)} 링크드인 (새 탭)"${k>=JD.length?' tabindex="-1"':''}>${LI_SVG}</a></div><div class="ja">${esc(d.a)}</div></div></div>`;
-const jMob=matchMedia('(max-width:767px)');
+const jMob=matchMedia('(max-width:1023px)');
 const jRender=()=>{jT.innerHTML=(jMob.matches?[...JD,...JD.slice(0,VIS)]:JD).map(jCard).join('');jGo(0,false);jMeasure();jAuto()};
 addEventListener('resize',()=>{jMeasure();jGo(jMob.matches?jI:0,false)});
 jT.addEventListener('click',e=>{if(e.target.closest('[data-nolink]'))e.preventDefault()});
@@ -629,7 +646,7 @@ document.querySelectorAll('[data-org]').forEach(a=>{const u=ORG[a.dataset.org];i
 document.querySelectorAll('[data-luma]').forEach(l=>{if(LUMA)l.href=LUMA;else if(l.id==='lumaLink')l.addEventListener('click',e=>e.preventDefault())});
 /* ---- responsive helpers ---- */
 const fitR=()=>{const W=document.documentElement.clientWidth;
- document.documentElement.style.setProperty('--hz',W<768?1:Math.min(1,(W-80)/1190));
+ document.documentElement.style.setProperty('--hz',matchMedia('(max-width:767px)').matches?1:Math.min(1,(W-80)/1190));
  const pw=document.querySelector('.passwrap');if(pw)document.documentElement.style.setProperty('--ps',Math.min(1,pw.clientWidth/1029))};
 addEventListener('resize',fitR);fitR();
 {const b=document.getElementById('burger'),nv=document.getElementById('nav');

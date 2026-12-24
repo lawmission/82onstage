@@ -33,7 +33,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#141414}
-body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
 #page{width:100%}
 :root{--y:#F0FA4B;--bg:#141414;--bg2:#1B1B1B;--ink:#F2F0EB;--mute:#A9A49B;--soft:#CFCBC3;--line:#2E2E2E}
 a{color:inherit;text-decoration:none}
@@ -99,10 +99,10 @@ h2{font-family:'Pretendard';font-weight:700;font-size:44px;line-height:1.3;color
 /* about */
 .about{padding:130px 0 150px;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(assets/img-f6e101.jpg) center/cover no-repeat}
 .about .wrap{display:flex;flex-direction:column;gap:72px}
-.ahead{display:flex;gap:80px;align-items:flex-end}
-.ahead .t2{flex:1;display:flex;flex-direction:column;gap:18px}
+.ahead{display:flex;gap:60px;align-items:flex-start}
+.ahead .t2{flex:none;display:flex;flex-direction:column;gap:18px}
 .about h2{font-size:52px;line-height:1.25}
-.about .lead{width:460px;flex:none;color:#E6E3DC;line-height:1.6}
+.about .lead{flex:1;min-width:0;color:#E6E3DC;line-height:1.6}
 .passwrap{width:min(1029px,100%);height:calc(431px * var(--ps,1));margin:0 auto}
 /* boarding pass (Figma About > Pass 36:7249, 1029x431, outline ticket on photo) */
 .pass{position:relative;width:1029px;height:431px;transform:scale(var(--ps,1));transform-origin:0 0;border:2px solid #fff;overflow:hidden;color:#fff}
@@ -124,7 +124,7 @@ h2{font-family:'Pretendard';font-weight:700;font-size:44px;line-height:1.3;color
 .pass .lgs{position:absolute;left:28px;right:28px;top:372px;height:58px;display:flex;align-items:center;justify-content:space-between}.lgs .lg,.pm-bot .lg{display:flex;align-items:center;gap:12px}.lgs .lg i,.pm-bot .lg i{font-style:normal;font-family:'Pretendard';font-weight:500;font-size:13px;line-height:16px;color:rgba(255,255,255,.6);white-space:nowrap}.pass .lgs img{height:22px;width:auto;display:block}
 .passm{display:none}
 /* host */
-.host .wrap{display:flex;gap:80px;align-items:flex-start}
+.host .wrap{display:flex;gap:60px;align-items:flex-start}
 .logo-card{width:560px;height:360px;flex:none;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .logo-card img{width:300px;height:auto;display:block}
 .host .col{flex:1;height:360px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}

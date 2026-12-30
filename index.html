@@ -173,7 +173,13 @@ h2{font-family:'Pretendard';font-weight:700;font-size:44px;line-height:1.3;color
 .rs-h b{font-family:'Zen Dots';font-weight:400;font-size:22px;line-height:26px;color:#141414}
 .rs-h span{font-family:'Pretendard';font-size:16px;color:#7a766e}
 .rs-l{list-style:none;margin:0;padding:0}
-.rs-l li{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid #E2E0DA;min-width:0}
+.rs-l li{border-bottom:1px solid #E2E0DA;min-width:0}
+.rs-a{display:flex;align-items:baseline;gap:24px;padding:20px 0;color:inherit;text-decoration:none;min-width:0}
+.rs-t{flex:1}
+.rs-ar{flex:none;margin-left:auto;font-family:'Pretendard';font-weight:500;font-size:18px;line-height:21px;color:#B5B2AA;transition:color 200ms ease,transform 200ms ease}
+a.rs-a:hover .rs-ar,a.rs-a:focus-visible .rs-ar{color:#141414;transform:translate(2px,-2px)}
+a.rs-a:hover .rs-k,a.rs-a:focus-visible .rs-k{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a.rs-a:focus-visible{outline:2px solid #141414;outline-offset:2px}
 .rs-n{flex:none;width:44px;font-family:'Zen Dots';font-size:20px;line-height:24px;color:#B5B2AA}
 .rs-k{font-family:'Pretendard';font-weight:700;font-size:20px;line-height:24px;color:#141414}
 .rs-e{font-family:'Pretendard';font-weight:500;font-size:15px;line-height:18px;color:#7a766e}
@@ -420,7 +426,8 @@ footer .row1{display:flex;justify-content:space-between;align-items:flex-start}
  .roster{grid-template-columns:1fr;gap:48px;padding-top:40px}
  .rs-h b{font-size:18px;line-height:22px}
  .rs-h span{font-size:14px}
- .rs-l li{gap:16px;padding:16px 0}
+ .rs-a{gap:16px;padding:16px 0}
+ .rs-ar{font-size:16px;line-height:19px}
  .rs-n{width:34px;font-size:16px;line-height:20px}
  .rs-k{font-size:17px;line-height:21px}
  .rs-e{font-size:13px;line-height:16px}
@@ -599,13 +606,13 @@ const logo=(s,i)=>`<svg viewBox="0 0 176 52" aria-hidden="true"><g fill="#141414
    open slot. part is optional; when set, the name also appears under that IR session in the timetable.
 */
 const CONFIRMED=[];
-/* ROSTER: confirmed pitching order (2026-12-30). [order, main name, English name ('' if none), part]
+/* ROSTER: confirmed pitching order (2026-12-30). [order, main name, English name ('' if none), part, official site URL (opens in a new tab)]
    Shown as a numbered list until logos and company descriptions arrive. */
 const ROSTER=[
-[1,'하이퍼스타','Hyperstar',1],[2,'웨이소드AI','WAISOD AI',1],[3,'Pinta AI','',1],[4,'MarkiRise','',1],[5,'어뮤티','Amuty',1],
-[6,'킨사이트','',1],[7,'Searchdoc','',1],[8,'Fast Fwd AI','Kaviar',1],[9,'필랜다트스튜디오','Philandart Studio',1],[10,'오믈렛','Omelet',1],
-[11,'ACOT','',2],[12,'Qunova Computing','',2],[13,'오티톤 메디컬','Otiton Medical',2],[14,'플랜트너','Plantner',2],[15,'스키아','SKIA',2],
-[16,'VOINOSIS','',2],[17,'Newtype Industries','',2],[18,'스템덴','STEMDEN',2],[19,'세라','SERA',2],[20,'ANPOLY','',2]];
+[1,'하이퍼스타','Hyperstar',1,'https://www.hyper-star.org/'],[2,'웨이소드AI','WAISOD AI',1,'https://waisod.ai/'],[3,'Pinta AI','',1,'https://pinta.sh/'],[4,'MarkiRise','',1,'https://markirise.com/'],[5,'어뮤티','Amuty',1,'https://amuty.ai/ko'],
+[6,'킨사이트','KEENSIGHT',1,'https://keensight.kr/ko/'],[7,'Searchdoc','',1,'https://searchdoc.ai/'],[8,'Fast Fwd AI','Kaviar',1,'https://kaviarproject.com/'],[9,'필랜다트스튜디오','Philandart Studio',1,'https://www.philandart.com/'],[10,'오믈렛','Omelet',1,'https://omelet.ai/ko/'],
+[11,'ACOT','',2,'https://acot.co.kr/'],[12,'Qunova Computing','',2,'https://qunovacomputing.com/'],[13,'오티톤 메디컬','Otiton Medical',2,'https://otiton-medical.com/'],[14,'플랜트너','Plantner',2,'https://plantner.kr/'],[15,'스키아','SKIA',2,'https://www.skia.kr/'],
+[16,'VOINOSIS','',2,'https://voinosis.com/'],[17,'Newtype Industries','',2,'https://newtypeind.com/'],[18,'스템덴','STEMDEN',2,'https://stemden.org/'],[19,'세라','SERA',2,'https://seraedge.ai/'],[20,'ANPOLY','',2,'https://anpolyinc.com/']];
 const SLOTS=20;
 const S=CONFIRMED;
 const PART_TIME=TT.filter(x=>x[3]==='IR').map(x=>x[0]+' - '+x[1]);
@@ -618,7 +625,7 @@ ttEl.querySelectorAll('.r[data-part]').forEach(r=>{const pi=+r.dataset.part,ul=r
  [1,2].forEach(pt=>{const list=ROSTER.filter(x=>x[3]===pt);if(!list.length)return;
   const col=document.createElement('div');col.className='rs-col';
   col.innerHTML=`<div class="rs-h"><b>Part ${pt}</b><span>${esc(PART_TIME[pt-1]||'')}</span></div><ol class="rs-l">`+
-   list.map(x=>`<li><span class="rs-n">${String(x[0]).padStart(2,'0')}</span><span class="rs-t"><span class="rs-k">${esc(x[1])}</span>${x[2]?`<span class="rs-e">${esc(x[2])}</span>`:''}</span></li>`).join('')+'</ol>';
+   list.map(x=>{const inner=`<span class="rs-n">${String(x[0]).padStart(2,'0')}</span><span class="rs-t"><span class="rs-k">${esc(x[1])}</span>${x[2]?`<span class="rs-e">${esc(x[2])}</span>`:''}</span>`;return x[4]?`<li><a class="rs-a" href="${esc(x[4])}" target="_blank" rel="noopener" aria-label="${esc(x[1])} 홈페이지 (새 탭)">${inner}<span class="rs-ar" aria-hidden="true">↗</span></a></li>`:`<li><span class="rs-a">${inner}</span></li>`}).join('')+'</ol>';
   d.appendChild(col)});
  parts.appendChild(d)}
 /* logo = mark + name, hugging its content like the Figma Logo component (no empty space on the right) */
